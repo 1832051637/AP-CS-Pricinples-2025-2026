@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Focus</p>
+          <h1>Focus</h1>
+          <p class="subtitle">
+            Pomodoro, tasks, achievements, and ambient sound in one place to help you stay in flow.
+          </p>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div>
+            <span class="stat-label">Pomodoros Completed</span>
+            <span class="stat-value" id="statPomodoros">0</span>
+          </div>
+          <div>
+            <span class="stat-label">Tasks Completed</span>
+            <span class="stat-value" id="statTasks">0</span>
+          </div>
+          <div>
+            <span class="stat-label">Day Streak</span>
+            <span class="stat-value" id="statStreak">0</span>
+          </div>
+        </div>
+      </header>
+
+      <nav class="nav">
+        <a href="#timer" class="nav-link">Timer</a>
+        <a href="#tasks" class="nav-link">Tasks</a>
+        <a href="#achievements" class="nav-link">Achievements</a>
+        <a href="#audio" class="nav-link">Soundscape</a>
+      </nav>
+
+      <main class="grid">
+        <section class="card timer" id="timer">
+          <div class="card-header">
+            <div>
+              <h2>Pomodoro</h2>
+              <p class="muted" id="timerStatus">Ready</p>
+            </div>
+            <div class="badge" id="sessionBadge">Round 0</div>
+          </div>
+          <div class="timer-body">
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-progress">
+              <div class="timer-progress-bar" id="timerProgress"></div>
+            </div>
+            <div class="timer-controls">
+              <button class="primary" id="startBtn">Start</button>
+              <button id="pauseBtn" class="ghost" disabled>Pause</button>
+              <button id="resetBtn" class="ghost">Reset</button>
+            </div>
+          </div>
+          <div class="timer-meta">
+            <div>
+              <span class="meta-label">Current Phase</span>
+              <span class="meta-value" id="currentPhase">Focus</span>
+            </div>
+            <div>
+              <span class="meta-label">Pomodoros Completed</span>
+              <span class="meta-value" id="completedPomodoros">0</span>
+            </div>
+            <div>
+              <span class="meta-label">Focus Streak</span>
+              <span class="meta-value" id="pomodoroStreak">0</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card tasks" id="tasks">
+          <div class="card-header">
+            <div>
+              <h2>Tasks</h2>
+              <p class="muted">Plan what you want to finish today.</p>
+            </div>
+          </div>
+          <form class="task-input" id="taskForm">
+            <input
+              type="text"
+              id="taskInput"
+              placeholder="Add a study task..."
+              autocomplete="off"
+            />
+            <button class="primary" type="submit">Add</button>
+          </form>
+          <div class="task-lists">
+            <div>
+              <h3>To Do</h3>
+              <ul id="taskList" class="task-list"></ul>
+            </div>
+            <div>
+              <h3>Completed</h3>
+              <ul id="completedList" class="task-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="card achievements" id="achievements">
+          <div class="card-header">
+            <div>
+              <h2>Achievements</h2>
+              <p class="muted">Every milestone is recorded.</p>
+            </div>
+          </div>
+          <div class="achievement-grid" id="achievementGrid"></div>
+        </section>
+
+        <section class="card audio" id="audio">
+          <div class="card-header">
+            <div>
+              <h2>Soundscape</h2>
+              <p class="muted">Build a calm, steady study atmosphere.</p>
+            </div>
+          </div>
+          <div class="audio-controls">
+            <div class="audio-modes">
+              <button class="mode" data-sound="rain">Rain</button>
+              <button class="mode" data-sound="cafe">Cafe</button>
+              <button class="mode" data-sound="white">White Noise</button>
+              <button class="mode" data-sound="none">Mute</button>
+            </div>
+            <div class="audio-actions">
+              <button id="audioToggle" class="primary">Play</button>
+              <div class="volume">
+                <label for="volumeSlider">Volume</label>
+                <input type="range" id="volumeSlider" min="0" max="100" value="50" />
+              </div>
+            </div>
+            <p class="muted" id="audioHint">Press play and pick the ambience you like.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="celebration" id="celebration" aria-hidden="true">
+      <div class="celebration-card">
+        <p class="eyebrow">Achievement Unlocked</p>
+        <h3 id="celebrationTitle">New Badge</h3>
+        <p id="celebrationDesc" class="muted"></p>
+        <button class="primary" id="celebrationClose">Continue</button>
+      </div>
+    </div>
+
+    <audio id="beep" preload="auto">
+      <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA=" type="audio/wav" />
+    </audio>
+
+    <script src="app.js"></script>
+  </body>
+</html>

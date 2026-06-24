@@ -1,0 +1,1228 @@
+﻿<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOL World 鈥?Ticket Turbo V8</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e0e5ec;
+    --bg-dark: #d1d9e6;
+    --shadow-light: #ffffff;
+    --shadow-dark: #a3b1c6;
+    --text: #4a5568;
+    --text-muted: #8896ab;
+    --text-strong: #2d3748;
+    --orange: #e8622a;
+    --orange-light: #f07841;
+    --danger: #c0392b;
+    --success: #27ae60;
+    --info: #2980b9;
+    --neu-raised: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+    --neu-inset: inset 4px 4px 10px var(--shadow-dark), inset -4px -4px 10px var(--shadow-light);
+    --neu-pressed: inset 2px 2px 6px var(--shadow-dark), inset -2px -2px 6px var(--shadow-light);
+    --neu-flat: 3px 3px 8px var(--shadow-dark), -3px -3px 8px var(--shadow-light);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-lg: 24px;
+    --font: 'Syne', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  body.theme-dark {
+    --bg: #1f2530;
+    --bg-dark: #171c25;
+    --shadow-light: #303746;
+    --shadow-dark: #0f141d;
+    --text: #c7d0df;
+    --text-muted: #8390a3;
+    --text-strong: #f4f7fb;
+    --orange: #ff7a3d;
+    --orange-light: #ff985f;
+    --danger: #ff6b5f;
+    --success: #45d483;
+    --info: #4aa6df;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: var(--font);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  #app {
+    width: 620px;
+    max-width: 100%;
+  }
+
+  /* 鈹€鈹€ Header 鈹€鈹€ */
+  .header {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--neu-raised);
+    padding: 18px 28px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-mark {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: var(--bg);
+    box-shadow: var(--neu-raised);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; color: var(--orange);
+  }
+
+  .logo-text { font-size: 20px; font-weight: 800; color: var(--text-strong); }
+  .logo-text span { color: var(--orange); }
+  .header-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; font-weight: 400; }
+
+  .header-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .back-btn, .theme-btn {
+    background: var(--bg);
+    border: none; cursor: pointer;
+    box-shadow: var(--neu-flat);
+    border-radius: var(--radius-sm);
+    padding: 8px 16px;
+    font-family: var(--font);
+    font-size: 13px; color: var(--text-muted);
+    font-weight: 600;
+    transition: box-shadow .15s, color .15s;
+  }
+  .theme-btn {
+    min-width: 52px;
+    justify-content: center;
+  }
+  .back-btn:hover, .theme-btn:hover { color: var(--text-strong); box-shadow: var(--neu-raised); }
+  .back-btn:active, .theme-btn:active { box-shadow: var(--neu-pressed); }
+
+  /* 鈹€鈹€ Screen container 鈹€鈹€ */
+  .screen { animation: fadeIn .25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* 鈹€鈹€ Card 鈹€鈹€ */
+  .card {
+    background: var(--bg);
+    border-radius: var(--radius);
+    box-shadow: var(--neu-raised);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+
+  .card-sm {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--neu-flat);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+
+  /* 鈹€鈹€ Section title 鈹€鈹€ */
+  .section-title {
+    font-size: 22px; font-weight: 800;
+    color: var(--text-strong);
+    margin-bottom: 6px;
+  }
+  .section-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; font-weight: 400; }
+
+  /* 鈹€鈹€ Tags 鈹€鈹€ */
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    background: var(--bg);
+    box-shadow: var(--neu-flat);
+    color: var(--text-muted);
+  }
+  .tag.orange { color: var(--orange); }
+  .tag.info { color: var(--info); }
+  .tag.danger { color: var(--danger); }
+
+  /* 鈹€鈹€ Label 鈹€鈹€ */
+  .field-label {
+    font-size: 11px; font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: .06em;
+    margin-bottom: 8px; margin-top: 16px;
+    display: block;
+  }
+
+  /* 鈹€鈹€ Input 鈹€鈹€ */
+  .neu-input {
+    width: 100%;
+    background: var(--bg);
+    border: none; outline: none;
+    box-shadow: var(--neu-inset);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-family: var(--font);
+    font-size: 15px; font-weight: 600;
+    color: var(--text-strong);
+    transition: box-shadow .2s;
+  }
+  .neu-input::placeholder { color: var(--text-muted); font-weight: 400; }
+  .neu-input:focus { box-shadow: var(--neu-inset), 0 0 0 3px rgba(232,98,42,.18); }
+  .neu-input.mono { font-family: var(--mono); font-size: 20px; text-align: center; letter-spacing: .12em; }
+
+  /* 鈹€鈹€ Buttons 鈹€鈹€ */
+  .btn {
+    border: none; cursor: pointer;
+    border-radius: var(--radius-sm);
+    font-family: var(--font);
+    font-weight: 700;
+    transition: box-shadow .15s, transform .1s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: #fff;
+    padding: 14px 28px;
+    font-size: 15px;
+    box-shadow: 4px 4px 12px rgba(232,98,42,.35), -2px -2px 8px rgba(255,255,255,.6);
+  }
+  .btn-primary:hover { box-shadow: 6px 6px 16px rgba(232,98,42,.45), -3px -3px 10px rgba(255,255,255,.7); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); box-shadow: 2px 2px 6px rgba(232,98,42,.3); }
+  .btn-primary:disabled { opacity: .45; cursor: default; transform: none; }
+
+  .btn-ghost {
+    background: var(--bg);
+    color: var(--text);
+    padding: 12px 24px;
+    font-size: 14px;
+    box-shadow: var(--neu-flat);
+  }
+  .btn-ghost:hover { box-shadow: var(--neu-raised); }
+  .btn-ghost:active { box-shadow: var(--neu-pressed); }
+
+  .btn-danger-ghost {
+    background: var(--bg);
+    color: var(--danger);
+    padding: 12px 24px;
+    font-size: 14px;
+    box-shadow: var(--neu-flat);
+  }
+
+  .btn-icon {
+    width: 44px; height: 44px;
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 12px;
+    box-shadow: var(--neu-flat);
+    font-size: 20px;
+    justify-content: center;
+  }
+  .btn-icon:hover { box-shadow: var(--neu-raised); }
+  .btn-icon:active { box-shadow: var(--neu-pressed); }
+
+  /* 鈹€鈹€ Mode cards (difficulty) 鈹€鈹€ */
+  .mode-card {
+    background: var(--bg);
+    border-radius: var(--radius);
+    box-shadow: var(--neu-raised);
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    cursor: pointer;
+    transition: box-shadow .2s, transform .15s;
+    border: 2px solid transparent;
+  }
+  .mode-card:hover { transform: translateY(-2px); box-shadow: 8px 8px 20px var(--shadow-dark), -8px -8px 20px var(--shadow-light); }
+  .mode-card:active { transform: translateY(0); box-shadow: var(--neu-pressed); }
+  .mode-card .mode-label { font-size: 17px; font-weight: 800; }
+  .mode-card .mode-desc { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-weight: 400; }
+  .mode-card.orange .mode-label { color: var(--orange); }
+  .mode-card.danger .mode-label { color: var(--danger); }
+  .mode-card.info .mode-label { color: var(--info); }
+
+  /* 鈹€鈹€ Accent bar 鈹€鈹€ */
+  .accentbar { height: 3px; border-radius: 3px; margin-bottom: 20px; }
+
+  /* 鈹€鈹€ Toggle 鈹€鈹€ */
+  .toggle-row {
+    display: flex; align-items: center;
+    background: var(--bg); border-radius: var(--radius-sm);
+    box-shadow: var(--neu-flat);
+    padding: 14px 20px; margin-bottom: 12px;
+    gap: 12px;
+  }
+  .toggle-label { font-size: 14px; font-weight: 600; flex: 1; }
+  .toggle-sub { font-size: 11px; color: var(--text-muted); }
+
+  .toggle {
+    position: relative; width: 46px; height: 26px;
+    background: var(--bg);
+    border-radius: 13px;
+    box-shadow: var(--neu-inset);
+    cursor: pointer; transition: .2s;
+    flex-shrink: 0;
+  }
+  .toggle::after {
+    content: '';
+    position: absolute; top: 4px; left: 4px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--bg);
+    box-shadow: var(--neu-raised);
+    transition: transform .2s;
+  }
+  .toggle.on { background: var(--orange); box-shadow: inset 2px 2px 5px rgba(0,0,0,.2); }
+  .toggle.on::after { transform: translateX(20px); background: #fff; box-shadow: 2px 2px 5px rgba(0,0,0,.2); }
+
+  /* 鈹€鈹€ Timer / countdown 鈹€鈹€ */
+  .timer-display {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--neu-inset);
+    padding: 32px 20px;
+    text-align: center;
+    margin: 20px 0;
+  }
+  .timer-num {
+    font-family: var(--mono);
+    font-size: 72px; font-weight: 700;
+    color: var(--orange);
+    line-height: 1;
+    letter-spacing: -.02em;
+    text-shadow: 2px 2px 8px rgba(232,98,42,.2);
+  }
+  .timer-label { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+
+  /* 鈹€鈹€ Progress bar 鈹€鈹€ */
+  .progress-wrap {
+    background: var(--bg);
+    border-radius: 99px;
+    box-shadow: var(--neu-inset);
+    height: 12px; overflow: hidden;
+    margin: 12px 0;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--orange-light), var(--orange));
+    transition: width .3s ease;
+    box-shadow: 2px 0 8px rgba(232,98,42,.4);
+  }
+
+  /* 鈹€鈹€ Stress meter 鈹€鈹€ */
+  .stress-fill { background: linear-gradient(90deg, #27ae60, #e8622a, #c0392b); }
+
+  /* 鈹€鈹€ Queue count 鈹€鈹€ */
+  .queue-num {
+    font-family: var(--mono);
+    font-size: 36px; font-weight: 700;
+    color: var(--orange); text-align: center; margin: 12px 0;
+  }
+
+  /* 鈹€鈹€ Captcha box 鈹€鈹€ */
+  .captcha-display {
+    background: var(--bg);
+    border-radius: var(--radius);
+    box-shadow: var(--neu-inset);
+    padding: 28px; text-align: center;
+    margin: 16px 0;
+  }
+  .captcha-code {
+    font-family: var(--mono); font-size: 42px; font-weight: 700;
+    color: var(--orange); letter-spacing: .2em;
+    text-shadow: 1px 1px 4px rgba(232,98,42,.2);
+  }
+
+  /* 鈹€鈹€ Date / area list 鈹€鈹€ */
+  .list-card {
+    background: var(--bg);
+    border-radius: var(--radius);
+    box-shadow: var(--neu-raised);
+    padding: 0; overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .list-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(163,177,198,.25);
+    gap: 16px;
+    transition: background .15s;
+    cursor: pointer;
+  }
+  .list-item:last-child { border-bottom: none; }
+  .list-item:hover { background: rgba(232,98,42,.04); }
+  .list-item:active { background: rgba(232,98,42,.08); }
+  .list-item .li-title { font-size: 16px; font-weight: 700; color: var(--text-strong); }
+  .list-item .li-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+  .li-arrow { font-size: 20px; color: var(--text-muted); }
+
+  /* 鈹€鈹€ Qty buttons 鈹€鈹€ */
+  .qty-grid { display: flex; gap: 14px; margin-top: 8px; }
+  .qty-btn {
+    flex: 1; padding: 24px 8px;
+    background: var(--bg); border: none; cursor: pointer;
+    border-radius: var(--radius);
+    box-shadow: var(--neu-raised);
+    font-family: var(--mono); font-size: 28px; font-weight: 700;
+    color: var(--text-strong);
+    transition: box-shadow .15s, transform .1s, color .15s;
+  }
+  .qty-btn:hover { color: var(--orange); box-shadow: 8px 8px 20px var(--shadow-dark), -8px -8px 20px var(--shadow-light); transform: translateY(-2px); }
+  .qty-btn:active { box-shadow: var(--neu-pressed); transform: translateY(0); }
+
+  /* 鈹€鈹€ Seat grid 鈹€鈹€ */
+  #seat-canvas { border-radius: var(--radius-sm); cursor: crosshair; display: block; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 4px; box-shadow: var(--neu-flat); }
+
+  /* 鈹€鈹€ Summary rows 鈹€鈹€ */
+  .summary-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid rgba(163,177,198,.2);
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .sr-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+  .sr-val { font-size: 15px; font-weight: 700; color: var(--text-strong); }
+  .sr-val.orange { color: var(--orange); font-family: var(--mono); font-size: 18px; }
+
+  /* 鈹€鈹€ Auth code 鈹€鈹€ */
+  .auth-display {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg); border-radius: var(--radius);
+    box-shadow: var(--neu-inset);
+    padding: 20px 24px; margin: 16px 0;
+  }
+  .auth-num {
+    font-family: var(--mono); font-size: 48px; font-weight: 700;
+    color: var(--orange); letter-spacing: .2em;
+  }
+
+  /* 鈹€鈹€ Success banner 鈹€鈹€ */
+  .success-banner {
+    background: var(--bg); border-radius: var(--radius-lg);
+    box-shadow: 6px 6px 14px rgba(39,174,96,.2), -6px -6px 14px var(--shadow-light);
+    border-left: 4px solid var(--success);
+    padding: 20px 24px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .success-icon { font-size: 32px; }
+  .success-title { font-size: 20px; font-weight: 800; color: var(--success); }
+  .success-sub { font-size: 13px; color: var(--text-muted); }
+
+  /* 鈹€鈹€ Banned 鈹€鈹€ */
+  .banned-card {
+    background: var(--bg); border-radius: var(--radius-lg);
+    box-shadow: 6px 6px 14px rgba(192,57,43,.18), -6px -6px 14px var(--shadow-light);
+    border-left: 4px solid var(--danger);
+    padding: 24px 28px; margin-bottom: 20px;
+  }
+
+  /* 鈹€鈹€ Error text 鈹€鈹€ */
+  .err-text { font-size: 12px; color: var(--danger); font-weight: 600; min-height: 18px; margin-top: 6px; }
+
+  /* 鈹€鈹€ Score chips 鈹€鈹€ */
+  .score-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--bg); border-radius: 99px;
+    box-shadow: var(--neu-flat);
+    padding: 6px 16px;
+    font-size: 13px; font-weight: 700; color: var(--text-muted);
+  }
+  .score-chip .val { color: var(--text-strong); font-family: var(--mono); }
+
+  /* 鈹€鈹€ Photo area 鈹€鈹€ */
+  .photo-area {
+    background: var(--bg); border-radius: var(--radius);
+    box-shadow: var(--neu-inset);
+    min-height: 160px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px; overflow: hidden; cursor: pointer; position: relative;
+  }
+  .photo-area img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+  .photo-placeholder { text-align: center; color: var(--text-muted); }
+  .photo-placeholder .ph-icon { font-size: 36px; margin-bottom: 8px; }
+  .photo-placeholder .ph-text { font-size: 13px; font-weight: 600; }
+
+  /* 鈹€鈹€ Info banner (event card) 鈹€鈹€ */
+  .event-card {
+    background: var(--bg); border-radius: var(--radius-lg);
+    box-shadow: var(--neu-raised);
+    padding: 20px 24px; margin-bottom: 20px;
+  }
+  .event-title { font-size: 24px; font-weight: 800; color: var(--text-strong); margin-bottom: 12px; }
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Divider */
+  .divider { height: 1px; background: rgba(163,177,198,.3); margin: 20px 0; border-radius: 1px; }
+
+  /* Row helpers */
+  .row { display: flex; gap: 12px; align-items: center; }
+  .row.end { justify-content: flex-end; }
+  .row.between { justify-content: space-between; }
+
+  /* Scroll area for seat grid */
+  .scroll-area {
+    overflow: auto; border-radius: var(--radius);
+    box-shadow: var(--neu-inset);
+    background: var(--bg); padding: 12px;
+    max-height: 360px;
+  }
+
+  /* Home */
+  .home-hero {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--neu-raised);
+    padding: 34px 32px;
+    margin-bottom: 18px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    overflow: hidden;
+    position: relative;
+  }
+  .home-hero::after {
+    content: '';
+    position: absolute;
+    right: -72px;
+    bottom: -88px;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: var(--neu-inset);
+    opacity: .72;
+  }
+  .home-kicker {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .home-title {
+    color: var(--text-strong);
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.05;
+    max-width: 480px;
+  }
+  .home-copy {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 420px;
+    margin-top: 16px;
+  }
+  .home-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .home-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .home-stat {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--neu-flat);
+    padding: 14px 16px;
+  }
+  .home-stat-num {
+    color: var(--text-strong);
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .home-stat-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  @media (max-width: 560px) {
+    .home-hero { padding: 28px 22px; min-height: 0; }
+    .home-title { font-size: 34px; }
+    .home-stats { grid-template-columns: 1fr; }
+    .home-actions .btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+// 鈹€鈹€鈹€ State 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+const S = {
+  artistName: '',  userName: '',  password: '',
+  selectedDate: '', ticketCount: 1,
+  selectedSeats: [], selectedArea: '',
+  pressGoTime: 0, difficultyMult: 1, mode: 'NORMAL',
+  useScalper: false, isVip: false, stressLevel: 0,
+  targetTs: 0, gameActive: false,
+  payCode: '', tkImg: null,
+  diffMode: 'NORMAL',
+  theme: localStorage.getItem('nolTheme') || 'light',
+};
+
+const stockConfig = {
+  'VIP Rock Zone': { rows: 10, cols: 10, price: 5800 },
+  'Grandstand A':  { rows: 15, cols: 20, price: 3800 },
+  'Grandstand B':  { rows: 20, cols: 25, price: 1800 },
+};
+
+let pool = {};
+function resetPool() {
+  pool = {};
+  for (const d of ['June 11', 'June 12', 'June 13']) {
+    pool[d] = {};
+    for (const [n, c] of Object.entries(stockConfig)) {
+      pool[d][n] = Array.from({length:c.rows}, ()=>Array(c.cols).fill(0));
+    }
+  }
+}
+resetPool();
+
+// 鈹€鈹€鈹€ Tick 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+let tickTimer = null;
+function startTick() {
+  if (tickTimer) clearInterval(tickTimer);
+  tickTimer = setInterval(()=>{
+    refreshTimer();
+    if (!S.gameActive) return;
+    S.stressLevel = Math.min(30, S.stressLevel + 1);
+    if (S.stressLevel > 15) shake();
+    restock();
+    refreshStress();
+  }, 1000);
+}
+
+function restock() {
+  const d = rndChoice(Object.keys(pool));
+  const area = rndChoice(Object.keys(stockConfig));
+  const cfg = stockConfig[area];
+  const r = rndInt(0, cfg.rows-1), c = rndInt(0, cfg.cols-1);
+  if (pool[d][area][r][c] === 1) pool[d][area][r][c] = 0;
+}
+
+function botSnatch(n) {
+  for (let i=0; i<Math.floor(n); i++) {
+    const d = rndChoice(Object.keys(pool));
+    const area = rndChoice(Object.keys(stockConfig));
+    const cfg = stockConfig[area];
+    const r = rndInt(0, cfg.rows-1), c = rndInt(0, cfg.cols-1);
+    pool[d][area][r][c] = 1;
+  }
+}
+
+function countRemainingSeats() {
+  let total = 0;
+  for (const dateStock of Object.values(pool)) {
+    for (const seats of Object.values(dateStock)) {
+      total += seats.flat().filter(v => v === 0).length;
+    }
+  }
+  return total;
+}
+
+function shake() {
+  const app = document.getElementById('app');
+  const s = (S.stressLevel - 14) * 2;
+  const dx = rndInt(-s,s), dy = rndInt(-s,s);
+  app.style.transform = `translate(${dx}px,${dy}px)`;
+  setTimeout(()=>{ app.style.transform=''; }, 80);
+}
+
+function refreshTimer() {
+  const el = document.getElementById('timer-num');
+  const buyBtn = document.getElementById('buy-now-btn');
+  if (!el) return;
+  const rem = S.targetTs - Date.now()/1000;
+  if ((S.isVip && rem <= 3.0) || rem <= 0.05) {
+    el.textContent = 'GO!';
+    el.style.color = 'var(--success)';
+    if (buyBtn) { buyBtn.disabled = false; buyBtn.textContent = 'BUY NOW'; }
+  } else {
+    el.textContent = Math.max(0, rem).toFixed(1);
+    el.style.color = 'var(--orange)';
+  }
+}
+
+function refreshStress() {
+  const el = document.getElementById('stress-fill');
+  if (el) el.style.width = (S.stressLevel/30*100)+'%';
+  const sl = document.getElementById('stress-label');
+  if (sl) sl.textContent = `Stress  ${S.stressLevel}/30`;
+}
+
+// 鈹€鈹€鈹€ Helpers 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+function rndChoice(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
+function rndInt(a,b) { return Math.floor(Math.random()*(b-a+1))+a; }
+function rndBetween(a,b) { return a + Math.random()*(b-a); }
+function $(id) { return document.getElementById(id); }
+function render(html) {
+  document.getElementById('app').innerHTML = `<div class="screen">${html}</div>`;
+}
+
+function applyTheme() {
+  document.body.classList.toggle('theme-dark', S.theme === 'dark');
+}
+
+function toggleTheme() {
+  S.theme = S.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('nolTheme', S.theme);
+  applyTheme();
+  const btn = $('theme-btn');
+  if (btn) btn.textContent = S.theme === 'dark' ? '浅色' : '深色';
+}
+
+// Home
+function showHome() {
+  S.gameActive = false;
+  render(`
+    ${header('Ticket Rush Simulator')}
+    <section class="home-hero">
+      <div style="position:relative;z-index:1">
+        <div class="home-kicker">NOL World</div>
+        <h1 class="home-title">Beat the queue before the tickets disappear.</h1>
+        <p class="home-copy">Practice the drop, dodge bots, solve checks, pick seats, and complete payment before the timer wins.</p>
+      </div>
+      <div class="home-actions">
+        <button class="btn btn-primary" style="padding:16px 30px;font-size:16px" onclick="showDifficulty()">Start</button>
+        <button class="btn btn-ghost" style="padding:16px 24px" onclick="toggleTheme()">Switch Theme</button>
+      </div>
+    </section>
+    <div class="home-stats">
+      <div class="home-stat"><div class="home-stat-num">3</div><div class="home-stat-label">Modes</div></div>
+      <div class="home-stat"><div class="home-stat-num">8.0s</div><div class="home-stat-label">Countdown</div></div>
+      <div class="home-stat"><div class="home-stat-num">LIVE</div><div class="home-stat-label">Seat Battle</div></div>
+    </div>
+  `);
+}
+// 鈹€鈹€鈹€ Screen 1: Difficulty 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+function showDifficulty() {
+  S.gameActive = false; S.stressLevel = 0;
+  resetPool();
+  render(`
+    ${header('Concert Ticket Simulator')}
+    <div class="card">
+      <div class="section-title">Choose Difficulty</div>
+      <div class="section-sub">How realistic do you want the struggle to be?</div>
+      <div class="mode-card orange" onclick="showSetup(1,0.30,'NORMAL')">
+        <div>
+          <div class="mode-label">REALISTIC</div>
+          <div class="mode-desc">Real-world queue stress. Good luck.</div>
+        </div>
+        <button class="btn btn-primary" onclick="event.stopPropagation();showSetup(1,0.30,'NORMAL')">Select</button>
+      </div>
+      <div class="mode-card danger" onclick="showSetup(3,0.60,'HARD')">
+        <div>
+          <div class="mode-label">HARDCORE</div>
+          <div class="mode-desc">Bot speed 脳3. Nearly impossible.</div>
+        </div>
+        <button class="btn btn-primary" style="background:var(--danger);box-shadow:4px 4px 12px rgba(192,57,43,.3),-2px -2px 8px rgba(255,255,255,.6)" onclick="event.stopPropagation();showSetup(3,0.60,'HARD')">Select</button>
+      </div>
+      <div class="mode-card info" onclick="showSetup(1,0.20,'FUN')">
+        <div>
+          <div class="mode-label">ENTERTAINMENT</div>
+          <div class="mode-desc">Relaxed mode. Easy captcha, fewer bots.</div>
+        </div>
+        <button class="btn btn-primary" style="background:var(--info);box-shadow:4px 4px 12px rgba(41,128,185,.3),-2px -2px 8px rgba(255,255,255,.6)" onclick="event.stopPropagation();showSetup(1,0.20,'FUN')">Select</button>
+      </div>
+    </div>
+  `);
+}
+
+// 鈹€鈹€鈹€ Screen 2: Setup 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+function showSetup(mult, prob, modeType) {
+  S.difficultyMult = mult; S.mode = prob; S.diffMode = modeType;
+  render(`
+    ${header('Event Setup', 'showDifficulty()')}
+    <div class="card">
+      <div class="section-title">Set Up Your Event</div>
+      <label class="field-label">Artist / Tour Name</label>
+      <input class="neu-input" id="v-artist" placeholder="e.g. BLACKPINK World Tour" value="${S.artistName}">
+      <label class="field-label">Username</label>
+      <input class="neu-input" id="v-user" placeholder="Your account name" value="${S.userName}">
+      <label class="field-label">Password</label>
+      <input class="neu-input" id="v-pw" type="password" placeholder="Password" value="${S.password}">
+    </div>
+    <div class="card">
+      <div class="section-title" style="font-size:16px">Options</div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Hire Scalper Bot</div>
+          <div class="toggle-sub">50% ban risk 鈥?jumps queue fast</div>
+        </div>
+        <div class="toggle ${S.useScalper?'on':''}" id="scalper-toggle" onclick="toggleScalper()"></div>
+      </div>
+      <label class="field-label">VIP Member Code <span style="color:var(--text-muted);font-weight:400">(leave blank if none)</span></label>
+      <input class="neu-input" id="v-vip" placeholder="Enter code" style="max-width:240px">
+      <div class="err-text" id="setup-err"></div>
+    </div>
+    <div style="display:flex;gap:12px;margin-bottom:24px">
+      <button class="btn btn-primary" style="flex:1;justify-content:center;padding:16px" onclick="doSetup()">Continue</button>
+    </div>
+  `);
+}
+
+let scalperOn = false;
+function toggleScalper() {
+  scalperOn = !scalperOn;
+  S.useScalper = scalperOn;
+  const t = $('scalper-toggle');
+  if (t) t.className = 'toggle'+(scalperOn?' on':'');
+}
+
+function doSetup() {
+  const artist = $('v-artist').value.trim() || 'Mystery Artist';
+  const user = $('v-user').value.trim();
+  if (!user) { $('setup-err').textContent = 'Please enter a username.'; return; }
+  const vip = $('v-vip').value.trim();
+  S.artistName = artist; S.userName = user;
+  S.password = $('v-pw').value || '123456';
+  S.useScalper = scalperOn;
+  S.isVip = vip === '0613';
+  S.mode = S.diffMode;
+  S.targetTs = Date.now()/1000 + 8;
+  showCountdown();
+}
+
+// 鈹€鈹€鈹€ Screen 3: Countdown 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+function showCountdown() {
+  render(`
+    ${header(`On-Sale Countdown 鈥?${S.artistName}`, 'showDifficulty()')}
+    <div class="event-card">
+      <div class="event-title">${S.artistName}</div>
+      <div class="tags-row">
+        <span class="tag orange">${S.diffMode}</span>
+        <span class="tag info">${S.isVip?'VIP Member':'Standard'}</span>
+        <span class="tag ${S.useScalper?'danger':''}">${S.useScalper?'Scalper Active':'No Scalper'}</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="timer-label">Sale Opens In</div>
+      <div class="timer-display">
+        <div class="timer-num" id="timer-num">--.-</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span id="stress-label" style="font-size:12px;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Stress 0/30</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-fill stress-fill" id="stress-fill" style="width:0%"></div></div>
+      <button class="btn btn-primary" id="buy-now-btn" disabled style="width:100%;justify-content:center;padding:18px;margin-top:20px;font-size:16px">
+        Waiting for sale...</button>
+    </div>
+  `);
+  $('buy-now-btn').onclick = enterQueue;
+  refreshTimer();
+  startTick();
+}
+
+// 鈹€鈹€鈹€ Screen 4: Queue 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+function enterQueue() {
+  S.gameActive = true;
+  if (S.useScalper && Math.random() < 0.50) { showBanned(); return; }
+  if (S.pressGoTime === 0) S.pressGoTime = Date.now()/1000;
+  showQueue();
+}
+
+function showQueue() {
+  const qMax = rndInt(10000,20000);
+  let qCount = qMax;
+  if (S.useScalper) qCount = Math.floor(qCount/15);
+  if (S.isVip) qCount = Math.floor(qCount/5);
+
+  render(`
+    ${header('Virtual Queue', 'leaveQueue()')}
+    <div class="card" style="text-align:center">
+      <div class="section-title">You're in the Queue</div>
+      <div class="section-sub">Hang tight 鈥?you'll be let in shortly.</div>
+      <div class="queue-num" id="q-count">${qCount.toLocaleString()}</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">people ahead</div>
+      <div class="progress-wrap"><div class="progress-fill" id="q-bar" style="width:0%"></div></div>
+      <div class="summary-row" style="margin-top:18px;border-bottom:none">
+        <span class="sr-label">Seats Remaining</span>
+        <span class="sr-val orange" id="remaining-seats">${countRemainingSeats().toLocaleString()}</span>
+      </div>
+    </div>
+  `);
+
+  let current = qCount;
+  function runQ() {
+    if (!$('q-count')) return;
+    botSnatch(rndInt(10,20)*S.difficultyMult*14);
+    if (current <= 0) { showCaptcha(); return; }
+    const speed = S.useScalper ? rndBetween(1500,2500) : rndBetween(400,750);
+    current -= speed;
+    const n = Math.max(0, Math.floor(current));
+    const pct = 100 - Math.floor(n/qMax*100);
+    if ($('q-count')) $('q-count').textContent = n.toLocaleString();
+    if ($('q-bar')) $('q-bar').style.width = pct+'%';
+    if ($('remaining-seats')) $('remaining-seats').textContent = countRemainingSeats().toLocaleString();
+    setTimeout(runQ, 300);
+  }
+  setTimeout(runQ, 300);
+}
+
+function leaveQueue() {
+  S.gameActive = false; S.pressGoTime = 0; showCountdown();
+}
+
+// 鈹€鈹€鈹€ Screen 4b: Banned 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+function showBanned() {
+  render(`
+    ${header('Account Banned')}
+    <div class="banned-card">
+      <div class="section-title" style="color:var(--danger)">鈿?Scalper Detected</div>
+      <p style="margin-top:8px;color:var(--text-muted);font-size:14px">Your account has been flagged and suspended. The anti-bot system caught your activity.</p>
+    </div>
+    <div style="display:flex;gap:12px">
+      <button class="btn btn-primary" style="flex:1;justify-content:center;padding:16px" onclick="showSetupRestart()">Register Again</button>
+      <button class="btn btn-ghost" onclick="showDifficulty()">Menu</button>
+    </div>
+  `);
+}
+
+function showSetupRestart() {
+  scalperOn = false; S.useScalper = false;
+  showSetup(S.difficultyMult, {NORMAL:0.30,HARD:0.60,FUN:0.20}[S.mode]||0.30, S.diffMode||S.mode);
+}
+
+// 鈹€鈹€鈹€ Screen 5: Captcha 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+let capAnswer = '';
+function showCaptcha() {
+  let prompt, display;
+  if (S.diffMode === 'FUN') {
+    const a=rndInt(10,99), b=rndInt(10,99);
+    capAnswer = String(a+b);
+    prompt = `Quick math:  ${a} + ${b} = ?`;
+    display = `${a} + ${b}`;
+  } else {
+    capAnswer = Array.from({length:5},()=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'[rndInt(0,35)]).join('');
+    prompt = 'Type the characters exactly as shown:';
+    display = capAnswer;
+  }
+  render(`
+    ${header('Security Check', 'leaveQueue()')}
+    <div class="card">
+      <div class="section-title">Verify You're Human</div>
+      <div class="section-sub">${prompt}</div>
+      <div class="captcha-display">
+        <div class="captcha-code">${display}</div>
+      </div>
+      <label class="field-label">Your Answer</label>
+      <input class="neu-input mono" id="cap-input" placeholder="CODE" autocomplete="off" onkeydown="if(event.key==='Enter')checkCaptcha()">
+      <div class="err-text" id="cap-err"></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:16px;margin-bottom:24px" onclick="checkCaptcha()">Confirm</button>
+  `);
+  setTimeout(()=>{ if($('cap-input')) $('cap-input').focus(); },50);
+}
+
+function checkCaptcha() {
+  const val = $('cap-input')?.value.trim();
+  if (val === capAnswer) { showPickDate(); }
+  else {
+    $('cap-err').textContent = 'Wrong answer 鈥?back to queue!';
+    setTimeout(showQueue, 1200);
+  }
+}
+
+// 鈹€鈹€鈹€ Screen 6: Pick Date 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+function showPickDate() {
+  render(`
+    ${header('Select Date', 'showQueue()')}
+    <div class="card">
+      <div class="section-title">Choose a Date</div>
+      <div class="section-sub">Pick your preferred show night.</div>
+    </div>
+    <div class="list-card">
+      ${['June 11','June 12','June 13'].map(d=>`
+        <div class="list-item" onclick="chooseDate('${d}')">
+          <div>
+            <div class="li-title">${d}</div>
+            <div class="li-sub">${S.artistName} 鈥?Olympic Stadium</div>
+          </div>
+          <span class="li-arrow">鈥?/span>
+        </div>
+      `).join('')}
+    </div>
+  `);
+}
+
+function chooseDate(d) { S.selectedDate = d; showPickQuantity(); }
+
+// 鈹€鈹€鈹€ Screen 7: Pick Quantity 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+function showPickQuantity() {
+  render(`
+    ${header(`Tickets 鈥?${S.selectedDate}`, 'showPickDate()')}
+    <div class="card">
+      <div class="section-title">Number of Tickets</div>
+      <div class="section-sub">Select how many you'd like to purchase.</div>
+      <div class="qty-grid">
+        ${[1,2,4].map(i=>`<button class="qty-btn" onclick="chooseQty(${i})">${i}</button>`).join('')}
+      </div>
+    </div>
+  `);
+}
+
+function chooseQty(q) { S.ticketCount = q; showPickArea(); }
+
+// 鈹€鈹€鈹€ Screen 8: Pick Area 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+function showPickArea() {
+  render(`
+    ${header(`Seating Area 鈥?${S.selectedDate}`, 'showPickQuantity()')}
+    <div class="card">
+      <div class="section-title">Choose Seating Area</div>
+      <div class="section-sub">Select your preferred zone.</div>
+    </div>
+    <div class="list-card">
+      ${Object.entries(stockConfig).map(([name,cfg])=>{
+        const rem = pool[S.selectedDate][name].flat().filter(v=>v===0).length;
+        return `
+          <div class="list-item" onclick="chooseArea('${name}')">
+            <div>
+              <div class="li-title">${name}</div>
+              <div class="li-sub">鈧?{cfg.price.toLocaleString()} 路 <span style="color:${rem<50?'var(--danger)':'var(--success)'}">${rem} seats available</span></div>
+            </div>
+            <span class="li-arrow">鈥?/span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `);
+}
+
+function chooseArea(name) { S.selectedArea = name; S.selectedSeats = []; showSeatGrid(); }
+
+// 鈹€鈹€鈹€ Screen 9: Seat Grid 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+let seatActive = false;
+function showSeatGrid() {
+  const cfg = stockConfig[S.selectedArea];
+  const CELL = Math.max(18, Math.min(26, 520/cfg.cols));
+  const W = cfg.cols*CELL+20, H = cfg.rows*CELL+20;
+  seatActive = true;
+
+  render(`
+    ${header(S.selectedArea, 'showPickArea()')}
+    <div class="card" style="padding:16px 20px">
+      <div class="row between" style="margin-bottom:12px">
+        <div style="display:flex;gap:10px">
+          <div class="legend-item"><div class="legend-dot" style="background:#27ae60"></div>Available</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--bg-dark)"></div>Taken</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div>Selected</div>
+        </div>
+        <div id="seat-status" style="font-size:13px;font-weight:700;color:var(--orange)">0 / ${S.ticketCount} selected</div>
+      </div>
+      <div class="scroll-area">
+        <canvas id="seat-canvas" width="${W}" height="${H}"></canvas>
+      </div>
+    </div>
+  `);
+
+  const canvas = $('seat-canvas');
+  const ctx = canvas.getContext('2d');
+  const rects = Array.from({length:cfg.rows},()=>Array(cfg.cols).fill(null));
+
+  function drawAll() {
+    ctx.clearRect(0,0,W,H);
+    for (let r=0; r<cfg.rows; r++) {
+      for (let c=0; c<cfg.cols; c++) {
+        const x=c*CELL+10, y=r*CELL+10;
+        const val = pool[S.selectedDate][S.selectedArea][r][c];
+        const sel = S.selectedSeats.some(([sr,sc])=>sr===r&&sc===c);
+        ctx.beginPath();
+        ctx.roundRect(x,y,CELL-3,CELL-3,3);
+        ctx.fillStyle = sel?'#e8622a': val===1?'#c8cfd9':'#27ae60';
+        ctx.fill();
+      }
+    }
+  }
+
+  canvas.onclick = function(e) {
+    const rect = canvas.getBoundingClientRect();
+    const cx = e.clientX - rect.left + canvas.parentElement.scrollLeft;
+    const cy = e.clientY - rect.top + canvas.parentElement.scrollTop;
+    const cc = Math.floor((cx-10)/CELL), rr = Math.floor((cy-10)/CELL);
+    if (rr>=0&&rr<cfg.rows&&cc>=0&&cc<cfg.cols) {
+      if (pool[S.selectedDate][S.selectedArea][rr][cc]===0) {
+        if (!S.selectedSeats.some(([sr,sc])=>sr===rr&&sc===cc)) {
+          S.selectedSeats.push([rr,cc]);
+          const ss = $('seat-status');
+          if (ss) ss.textContent = `${S.selectedSeats.length} / ${S.ticketCount} selected`;
+          drawAll();
+          if (S.selectedSeats.length===S.ticketCount) {
+            seatActive=false; setTimeout(showPayment, 200);
+          }
+        }
+      } else {
+        const ss=$('seat-status');
+        if(ss){ss.textContent='鈿?Bot took that seat!';ss.style.color='var(--danger)';
+          setTimeout(()=>{ss.textContent=`${S.selectedSeats.length}/${S.ticketCount} selected`;ss.style.color='var(--orange)';},1500);
+        }
+      }
+    }
+  };
+
+  drawAll();
+  function sync() {
+    if (!seatActive) return;
+    botSnatch(5*S.difficultyMult*14);
+    drawAll();
+    setTimeout(sync, 300);
+  }
+  sync();
+}
+
+// 鈹€鈹€鈹€ Screen 10: Payment 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+function showPayment() {
+  S.payCode = String(rndInt(1000,9999));
+  const total = stockConfig[S.selectedArea].price * S.ticketCount;
+  render(`
+    ${header('Complete Payment', 'seatActive=true;showSeatGrid()')}
+    <div class="card">
+      <div class="section-title" style="font-size:16px;margin-bottom:16px">Order Summary</div>
+      ${[['Artist',S.artistName],['Date',S.selectedDate],['Area',S.selectedArea],['Tickets',String(S.ticketCount)],['Total','W '+total.toLocaleString()]].map(([l,v])=>`
+        <div class="summary-row">
+          <span class="sr-label">${l}</span>
+          <span class="sr-val ${l==='Total'?'orange':''}">${v}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div class="card">
+      <div class="section-title" style="font-size:15px;margin-bottom:12px">Authorization Code</div>
+      <div class="auth-display">
+        <span style="font-size:13px;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Your code</span>
+        <span class="auth-num">${S.payCode}</span>
+      </div>
+      <label class="field-label">Enter the 4-digit code to confirm payment</label>
+      <input class="neu-input mono" id="pay-input" placeholder="0000" maxlength="4" autocomplete="off" onkeydown="if(event.key===\'Enter\')confirmPay()">
+      <div class="err-text" id="pay-err"></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:18px;font-size:16px;margin-bottom:24px" onclick="confirmPay()">Pay Now</button>
+  `);
+  setTimeout(()=>{ if($('pay-input')) $('pay-input').focus(); },50);
+}
+
+function confirmPay() {
+  const ans = $('pay-input')?.value.trim();
+  botSnatch(25*S.difficultyMult*14);
+  if (ans===S.payCode) {
+    const valid = S.selectedSeats.every(([r,c])=>pool[S.selectedDate][S.selectedArea][r][c]===0);
+    if (valid) { showTicket(); }
+    else {
+      $('pay-err').textContent = 'Seats were taken during payment! Rejoining queue...';
+      setTimeout(showQueue, 1800);
+    }
+  } else {
+    $('pay-err').textContent = 'Wrong code 鈥?please try again.';
+    if($('pay-input')){$('pay-input').value='';$('pay-input').focus();}
+  }
+}
+
+// 鈹€鈹€鈹€ Screen 11: Success 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+function showTicket() {
+  S.gameActive = false;
+  const duration = Date.now()/1000 - S.pressGoTime;
+  const score = Math.max(0, 100 - Math.floor(duration/2) - S.stressLevel);
+  render(`
+    ${header('Booking Confirmed', 'showDifficulty()')}
+    <div class="success-banner">
+      <span class="success-icon">馃帿</span>
+      <div>
+        <div class="success-title">Booking Successful!</div>
+        <div class="success-sub">Your tickets are confirmed. Well done!</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="photo-area" id="photo-area" onclick="uploadPhoto()" style="min-height:180px">
+        <div class="photo-placeholder">
+          <div class="ph-icon">馃摳</div>
+          <div class="ph-text">Click to upload artist photo</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      ${[['Artist',S.artistName],['Date',S.selectedDate],['Area',S.selectedArea],['Tickets',String(S.ticketCount)]].map(([l,v])=>`
+        <div class="summary-row"><span class="sr-label">${l}</span><span class="sr-val">${v}</span></div>
+      `).join('')}
+      <div class="divider"></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div class="score-chip">Score <span class="val">${score}</span> pts</div>
+        <div class="score-chip">Stress <span class="val">${S.stressLevel}/30</span></div>
+        <div class="score-chip">Time <span class="val">${duration.toFixed(1)}s</span></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-bottom:24px">
+      <button class="btn btn-ghost" style="flex:1;justify-content:center;padding:16px" onclick="uploadPhoto()">馃摳 Upload Photo</button>
+      <button class="btn btn-primary" style="flex:1;justify-content:center;padding:16px" onclick="showDifficulty()">Play Again</button>
+    </div>
+    <input type="file" id="file-inp" accept="image/*" style="display:none" onchange="loadPhoto(this)">
+  `);
+}
+
+function uploadPhoto() { $('file-inp')?.click(); }
+function loadPhoto(inp) {
+  if (!inp.files[0]) return;
+  const url = URL.createObjectURL(inp.files[0]);
+  const area = $('photo-area');
+  if (area) { area.innerHTML = `<img src="${url}" alt="Artist photo">`; }
+}
+
+// 鈹€鈹€鈹€ Shared header 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+function header(sub, backFn) {
+  return `
+    <div class="header">
+      <div class="logo-mark">N</div>
+      <div>
+        <div class="logo-text"><span>NOL</span> World</div>
+        <div class="header-sub">${sub||''}</div>
+      </div>
+      <div class="header-actions">
+        <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle theme">${S.theme === 'dark' ? '浅色' : '深色'}</button>
+        ${backFn?`<button class="back-btn" onclick="${backFn}">Back</button>`:''}
+      </div>
+    </div>
+  `;
+}
+
+// 鈹€鈹€鈹€ Start 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
+applyTheme();
+showHome();
+startTick();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

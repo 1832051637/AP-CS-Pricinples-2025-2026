@@ -1,0 +1,59 @@
+# =========================
+# Java
+# =========================
+
+*.class
+*.jar
+*.war
+*.ear
+
+# Build folders
+out/
+build/
+bin/
+
+# =========================
+# IDE
+# =========================
+
+# VS Code
+.vscode/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse
+.settings/
+.project
+.classpath
+
+# =========================
+# Operating System
+# =========================
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# =========================
+# Runtime / User Data
+# =========================
+
+# Local task storage
+data/tasks.dat
+
+# Logs
+*.log
+
+# other
+sources.txt
+
+# =========================
+# Temporary files
+# =========================
+
+*.tmp
+*.temp
